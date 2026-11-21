@@ -1,0 +1,61 @@
+<div class="pagina">
+  <h1 class="titulo">Usuarios</h1>
+
+  <form class="formulario" (ngSubmit)="guardar()">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre de usuario *</mat-label>
+      <input matInput [(ngModel)]="nuevo.nombreUsuario" name="nombreUsuario" required />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre completo *</mat-label>
+      <input matInput [(ngModel)]="nuevo.nombreCompleto" name="nombreCompleto" required />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña (mínimo 6 caracteres) *</mat-label>
+      <input matInput type="password" [(ngModel)]="nuevo.contrasena" name="contrasena" required />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Rol *</mat-label>
+      <mat-select [(ngModel)]="nuevo.rol" name="rol">
+        @for (r of roles; track r) {
+          <mat-option [value]="r">{{ r }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <div class="botones">
+      <button mat-flat-button type="submit">Crear usuario</button>
+    </div>
+  </form>
+
+  @if (aviso()) {
+    <p class="exito">{{ aviso() }}</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <table class="tabla tabla-simple">
+    <thead>
+      <tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (u of usuarios(); track u.idUsuario) {
+        <tr>
+          <td>{{ u.nombreUsuario }}</td>
+          <td>{{ u.nombreCompleto }}</td>
+          <td>
+            <select [value]="u.rol" (change)="cambiarRol(u, $any($event.target).value)" [attr.aria-label]="'Rol de ' + u.nombreUsuario">
+              @for (r of roles; track r) {
+                <option [value]="r" [selected]="r === u.rol">{{ r }}</option>
+              }
+            </select>
+          </td>
+          <td>{{ u.activo ? 'Activo' : 'Deshabilitado' }}</td>
+          <td>
+            <button mat-stroked-button (click)="cambiarEstado(u)">{{ u.activo ? 'Deshabilitar' : 'Habilitar' }}</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

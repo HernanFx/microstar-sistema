@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -26,37 +27,37 @@ export class Inventariocomponent implements OnInit {
 
   productos = signal<Producto[]>([]);
   proveedores = signal<Proveedor[]>([]);
-  tipo: 'ENTRADA' | 'SALIDA' = 'ENTRADA';
-  datos = { idProducto: 0, idProveedor: 0, cantidad: 1, motivo: '' };
   ultimo = signal<Movimiento | null>(null);
   error = signal('');
+  tipo: 'ENTRADA' | 'SALIDA' | 'AJUSTE' = 'ENTRADA';
+  datos = { idProducto: 0, idProveedor: 0, cantidad: 1, motivo: '' };
 
   ngOnInit(): void {
     this.cargar();
-    this.proveedorService.list().subscribe((p) => (this.proveedores.set(p)));
+    this.proveedorService.list().subscribe((p) => this.proveedores.set(p));
   }
 
   cargar(): void {
-    this.productoService.list().subscribe((p) => (this.productos.set(p)));
+    this.productoService.list().subscribe((p) => this.productos.set(p));
   }
 
   stockActual(): number | null {
     return this.productos().find((p) => p.idProducto === this.datos.idProducto)?.stock ?? null;
   }
 
-  // HU-23 y HU-24
+  // HU-23 entrada, HU-24 salida y HU-09 ajuste al conteo fisico
   registrar(): void {
     this.error.set('');
     this.ultimo.set(null);
-    const peticion =
-      this.tipo === 'ENTRADA'
-        ? this.movimientoService.entrada({ idProducto: this.datos.idProducto, idProveedor: this.datos.idProveedor, cantidad: this.datos.cantidad })
-        : this.movimientoService.salida({
-            idProducto: this.datos.idProducto,
-            cantidad: this.datos.cantidad,
-            motivo: this.datos.motivo,
-            idProveedor: this.datos.idProveedor || null,
-          });
+    const d = this.datos;
+    let peticion: Observable<Movimiento>;
+    if (this.tipo === 'ENTRADA') {
+      peticion = this.movimientoService.entrada({ idProducto: d.idProducto, idProveedor: d.idProveedor, cantidad: d.cantidad });
+    } else if (this.tipo === 'SALIDA') {
+      peticion = this.movimientoService.salida({ idProducto: d.idProducto, cantidad: d.cantidad, motivo: d.motivo, idProveedor: d.idProveedor || null });
+    } else {
+      peticion = this.movimientoService.ajuste({ idProducto: d.idProducto, cantidadContada: d.cantidad, motivo: d.motivo });
+    }
     peticion.subscribe({
       next: (m) => {
         this.ultimo.set(m);

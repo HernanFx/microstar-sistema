@@ -10,7 +10,7 @@
     </parent>
     <groupId>pe.edu.untels</groupId>
     <artifactId>microstar-backend-springboot</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <name>microstar-backend-springboot</name>
     <description>API REST del Sistema de Gestión de Ventas e Inventario de MicroStar</description>
     <properties>

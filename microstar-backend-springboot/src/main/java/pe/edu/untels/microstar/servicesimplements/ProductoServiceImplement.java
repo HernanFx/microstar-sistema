@@ -3,9 +3,11 @@ package pe.edu.untels.microstar.servicesimplements;
 import org.springframework.stereotype.Service;
 import pe.edu.untels.microstar.entities.Producto;
 import pe.edu.untels.microstar.exceptions.BusinessRuleException;
+import pe.edu.untels.microstar.exceptions.ResourceNotFoundException;
 import pe.edu.untels.microstar.repositories.IProductoRepository;
 import pe.edu.untels.microstar.servicesinterfaces.IProductoService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -33,5 +35,19 @@ public class ProductoServiceImplement implements IProductoService {
         }
         producto.setStock(0);
         return pR.save(producto);
+    }
+
+    // HU-06: si el producto no existe se informa con un mensaje claro
+    @Override
+    public Producto listId(Long id) {
+        return pR.findById(id).orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con id: " + id));
+    }
+
+    // HU-08: las ventas ya registradas conservan su precio porque detalle_venta guarda el precio aplicado
+    @Override
+    public Producto actualizarPrecio(Long id, BigDecimal precio) {
+        Producto p = listId(id);
+        p.setPrecio(precio);
+        return pR.save(p);
     }
 }

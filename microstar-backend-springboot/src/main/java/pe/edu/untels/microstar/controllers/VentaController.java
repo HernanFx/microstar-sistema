@@ -31,6 +31,12 @@ public class VentaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(VentaDTO.de(vS.registrar(dto)));
     }
 
+    // HU-18: detalle de una venta
+    @GetMapping("/{id}")
+    public ResponseEntity<VentaDTO> detalle(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(VentaDTO.de(vS.listId(id)));
+    }
+
     // HU-17: historial de ventas, filtrable por fecha
     @GetMapping
     public ResponseEntity<List<VentaDTO>> listar(

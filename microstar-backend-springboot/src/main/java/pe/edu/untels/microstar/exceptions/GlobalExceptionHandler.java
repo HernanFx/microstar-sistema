@@ -49,6 +49,16 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos", request);
     }
 
+    @ExceptionHandler(DatosInvalidosException.class)
+    public ResponseEntity<ErrorResponse> datosInvalidos(DatosInvalidosException ex, HttpServletRequest request) {
+        return respuesta(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(AccesoDenegadoException.class)
+    public ResponseEntity<ErrorResponse> accesoDenegado(AccesoDenegadoException ex, HttpServletRequest request) {
+        return respuesta(HttpStatus.FORBIDDEN, ex.getMessage(), request);
+    }
+
     @ExceptionHandler(FueraDeHorarioException.class)
     public ResponseEntity<ErrorResponse> horario(FueraDeHorarioException ex, HttpServletRequest request) {
         return respuesta(HttpStatus.FORBIDDEN, ex.getMessage(), request);

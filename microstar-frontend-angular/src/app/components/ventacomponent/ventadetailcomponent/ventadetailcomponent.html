@@ -1,0 +1,29 @@
+<div class="pagina">
+  <a mat-button routerLink="/ventas">Volver al historial</a>
+  @if (venta(); as v) {
+    <h1 class="titulo">Venta {{ v.numeroVenta }}</h1>
+    <p>
+      Fecha: {{ v.fecha | date: 'dd/MM/yyyy HH:mm' }} · Vendedor: {{ v.vendedor }} · Estado: <strong>{{ v.estado }}</strong>
+    </p>
+    <table class="tabla tabla-simple">
+      <thead>
+        <tr><th>Código</th><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+      </thead>
+      <tbody>
+        @for (l of v.detalles; track l.idProducto) {
+          <tr>
+            <td>{{ l.codigo }}</td>
+            <td>{{ l.producto }}</td>
+            <td>{{ l.cantidad }}</td>
+            <td>{{ l.precioUnitario | currency: 'PEN' : 'S/ ' }}</td>
+            <td>{{ l.subtotal | currency: 'PEN' : 'S/ ' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <h2>Total: {{ v.total | currency: 'PEN' : 'S/ ' }}</h2>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

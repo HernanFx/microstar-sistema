@@ -1,0 +1,37 @@
+<div class="pagina">
+  <h1 class="titulo">Kardex de producto</h1>
+
+  <mat-form-field appearance="outline" class="campo-ancho">
+    <mat-label>Producto</mat-label>
+    <mat-select [(ngModel)]="idProducto" name="idProducto" (selectionChange)="cargar()">
+      @for (p of productos(); track p.idProducto) {
+        <mat-option [value]="p.idProducto">{{ p.codigo }} · {{ p.nombre }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (movimientos().length > 0) {
+    <p>Stock actual: {{ stockActual() }} · Último stock del kardex: {{ movimientos()[0].stockResultante }}</p>
+    <table class="tabla tabla-simple">
+      <thead>
+        <tr><th>Fecha</th><th>Tipo</th><th>Cantidad</th><th>Stock resultante</th><th>Usuario</th><th>Motivo o referencia</th></tr>
+      </thead>
+      <tbody>
+        @for (m of movimientos(); track m.idMovimiento) {
+          <tr>
+            <td>{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ m.tipo }}</td>
+            <td>{{ m.cantidad > 0 ? '+' : '' }}{{ m.cantidad }}</td>
+            <td>{{ m.stockResultante }}</td>
+            <td>{{ m.usuario }}</td>
+            <td>{{ m.motivo ?? m.numeroVenta ?? m.proveedor ?? '' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

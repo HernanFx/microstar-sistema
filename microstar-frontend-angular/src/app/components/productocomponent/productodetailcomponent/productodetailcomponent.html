@@ -1,0 +1,30 @@
+<div class="pagina">
+  <a mat-button routerLink="/productos">Volver a productos</a>
+  @if (producto(); as p) {
+    <h1 class="titulo">{{ p.nombre }}</h1>
+    <table class="tabla-simple">
+      <tbody>
+        <tr><th>Código</th><td>{{ p.codigo }}</td></tr>
+        <tr><th>Precio</th><td>{{ p.precio | currency: 'PEN' : 'S/ ' }}</td></tr>
+        <tr><th>Stock</th><td>{{ p.stock }}</td></tr>
+        <tr><th>Stock mínimo</th><td>{{ p.stockMinimo }}</td></tr>
+      </tbody>
+    </table>
+
+    @if (auth.tieneRol('ADMINISTRADOR')) {
+      <form class="botones" (ngSubmit)="guardarPrecio()">
+        <mat-form-field appearance="outline">
+          <mat-label>Nuevo precio (S/)</mat-label>
+          <input matInput type="number" min="0" step="0.01" [(ngModel)]="nuevoPrecio" name="nuevoPrecio" />
+        </mat-form-field>
+        <button mat-flat-button type="submit">Modificar precio</button>
+      </form>
+    }
+  }
+  @if (aviso()) {
+    <p class="exito">{{ aviso() }}</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</div>

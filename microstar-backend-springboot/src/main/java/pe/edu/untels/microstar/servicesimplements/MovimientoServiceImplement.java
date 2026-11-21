@@ -2,6 +2,7 @@ package pe.edu.untels.microstar.servicesimplements;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pe.edu.untels.microstar.dtos.AjusteDTO;
 import pe.edu.untels.microstar.dtos.EntradaDTO;
 import pe.edu.untels.microstar.dtos.SalidaDTO;
 import pe.edu.untels.microstar.entities.MovimientoInventario;
@@ -16,6 +17,7 @@ import pe.edu.untels.microstar.securities.UsuarioActualService;
 import pe.edu.untels.microstar.servicesinterfaces.IMovimientoService;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 // ADR-06: toda variacion del stock queda registrada como un movimiento (kardex)
 @Service
@@ -56,6 +58,28 @@ public class MovimientoServiceImplement implements IMovimientoService {
         return registrar(p, prov, "SALIDA", -dto.getCantidad(), dto.getMotivo().trim());
     }
 
+    // HU-09: el stock se iguala al conteo fisico y la diferencia queda en el kardex
+    @Override
+    @Transactional
+    public MovimientoInventario registrarAjuste(AjusteDTO dto) {
+        Producto p = producto(dto.getIdProducto());
+        int diferencia = dto.getCantidadContada() - p.getStock();
+        if (diferencia == 0) {
+            throw new BusinessRuleException("El conteo coincide con el stock actual (" + p.getStock() + "); no hay diferencia que ajustar.");
+        }
+        return registrar(p, null, "AJUSTE", diferencia, dto.getMotivo().trim());
+    }
+
+    // HU-25: kardex del producto
+    @Override
+    public List<MovimientoInventario> kardex(Long idProducto) {
+        // solo lectura: no se bloquea el producto
+        if (!pR.existsById(idProducto)) {
+            throw new ResourceNotFoundException("Producto no encontrado con id: " + idProducto);
+        }
+        return mR.findByProductoIdProductoOrderByIdMovimientoDesc(idProducto);
+    }
+
     private MovimientoInventario registrar(Producto p, Proveedor prov, String tipo, int cantidad, String motivo) {
         p.setStock(p.getStock() + cantidad);
         pR.save(p);
@@ -71,8 +95,9 @@ public class MovimientoServiceImplement implements IMovimientoService {
         return mR.save(m);
     }
 
+    // ADR-05: el producto se bloquea mientras dura la transaccion para evitar cambios simultaneos
     private Producto producto(Long id) {
-        return pR.findById(id).orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con id: " + id));
+        return pR.findByIdParaActualizar(id).orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con id: " + id));
     }
 
     private Proveedor proveedor(Long id) {

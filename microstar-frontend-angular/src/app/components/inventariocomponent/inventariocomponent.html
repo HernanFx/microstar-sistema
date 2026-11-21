@@ -1,9 +1,10 @@
 <div class="pagina">
-  <h1 class="titulo">Entradas y salidas de mercadería</h1>
+  <h1 class="titulo">Entradas, salidas y ajustes de mercadería</h1>
 
   <mat-button-toggle-group [(ngModel)]="tipo" name="tipo" aria-label="Tipo de movimiento">
     <mat-button-toggle value="ENTRADA">Entrada</mat-button-toggle>
     <mat-button-toggle value="SALIDA">Salida (merma o devolución)</mat-button-toggle>
+    <mat-button-toggle value="AJUSTE">Ajuste por conteo físico</mat-button-toggle>
   </mat-button-toggle-group>
 
   <form class="formulario" (ngSubmit)="registrar()">
@@ -19,21 +20,23 @@
       }
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Proveedor {{ tipo === 'ENTRADA' ? '*' : '(opcional)' }}</mat-label>
-      <mat-select [(ngModel)]="datos.idProveedor" name="idProveedor">
-        @for (p of proveedores(); track p.idProveedor) {
-          <mat-option [value]="p.idProveedor">{{ p.razonSocial }}</mat-option>
-        }
-      </mat-select>
-    </mat-form-field>
+    @if (tipo !== 'AJUSTE') {
+      <mat-form-field appearance="outline">
+        <mat-label>Proveedor {{ tipo === 'ENTRADA' ? '*' : '(opcional)' }}</mat-label>
+        <mat-select [(ngModel)]="datos.idProveedor" name="idProveedor">
+          @for (p of proveedores(); track p.idProveedor) {
+            <mat-option [value]="p.idProveedor">{{ p.razonSocial }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
 
     <mat-form-field appearance="outline">
-      <mat-label>Cantidad *</mat-label>
-      <input matInput type="number" min="1" [(ngModel)]="datos.cantidad" name="cantidad" required />
+      <mat-label>{{ tipo === 'AJUSTE' ? 'Cantidad contada *' : 'Cantidad *' }}</mat-label>
+      <input matInput type="number" [min]="tipo === 'AJUSTE' ? 0 : 1" [(ngModel)]="datos.cantidad" name="cantidad" required />
     </mat-form-field>
 
-    @if (tipo === 'SALIDA') {
+    @if (tipo !== 'ENTRADA') {
       <mat-form-field appearance="outline">
         <mat-label>Motivo *</mat-label>
         <input matInput [(ngModel)]="datos.motivo" name="motivo" required />
@@ -49,7 +52,7 @@
       </p>
     }
     <div class="botones">
-      <button mat-flat-button type="submit">Registrar {{ tipo === 'ENTRADA' ? 'entrada' : 'salida' }}</button>
+      <button mat-flat-button type="submit">Registrar</button>
     </div>
   </form>
 </div>

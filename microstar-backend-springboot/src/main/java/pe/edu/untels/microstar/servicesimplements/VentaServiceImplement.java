@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.untels.microstar.dtos.VentaInsertDTO;
 import pe.edu.untels.microstar.entities.*;
+import pe.edu.untels.microstar.exceptions.AccesoDenegadoException;
 import pe.edu.untels.microstar.exceptions.BusinessRuleException;
 import pe.edu.untels.microstar.exceptions.ResourceNotFoundException;
 import pe.edu.untels.microstar.repositories.IMovimientoInventarioRepository;
@@ -16,9 +17,9 @@ import pe.edu.untels.microstar.servicesinterfaces.IVentaService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.UUID;
 
 @Service
@@ -41,8 +42,9 @@ public class VentaServiceImplement implements IVentaService {
     @Override
     @Transactional
     public Venta registrar(VentaInsertDTO dto) {
-        // HU-11: si un producto se agrega dos veces, se suma su cantidad
-        Map<Long, Integer> cantidades = new LinkedHashMap<>();
+        // HU-11: si un producto se agrega dos veces, se suma su cantidad.
+        // HU-19: los productos se recorren ordenados por id para bloquearlos siempre en el mismo orden
+        Map<Long, Integer> cantidades = new TreeMap<>();
         dto.getDetalles().forEach(l -> cantidades.merge(l.getIdProducto(), l.getCantidad(), Integer::sum));
 
         Usuario vendedor = usuarioActual.obtener();
@@ -55,7 +57,8 @@ public class VentaServiceImplement implements IVentaService {
         BigDecimal total = BigDecimal.ZERO;
 
         for (Map.Entry<Long, Integer> e : cantidades.entrySet()) {
-            Producto p = pR.findById(e.getKey())
+            // HU-19 y ADR-05: bloqueo de la fila del producto hasta confirmar la venta
+            Producto p = pR.findByIdParaActualizar(e.getKey())
                     .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con id: " + e.getKey()));
             // HU-14: si un producto no alcanza, no se registra ninguna parte de la venta
             if (e.getValue() > p.getStock()) {
@@ -91,6 +94,17 @@ public class VentaServiceImplement implements IVentaService {
             mR.save(m);
         }
         return venta;
+    }
+
+    // HU-18: el Vendedor solo puede abrir sus propias ventas
+    @Override
+    public Venta listId(Long id) {
+        Venta v = vR.findById(id).orElseThrow(() -> new ResourceNotFoundException("Venta no encontrada con id: " + id));
+        if (usuarioActual.sesionConRol(Roles.VENDEDOR)
+                && !v.getUsuario().getNombreUsuario().equals(usuarioActual.obtener().getNombreUsuario())) {
+            throw new AccesoDenegadoException("Solo puede consultar sus propias ventas.");
+        }
+        return v;
     }
 
     // HU-17: el Administrador ve todas las ventas y el Vendedor solo las propias

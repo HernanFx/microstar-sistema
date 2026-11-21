@@ -20,7 +20,7 @@
   <table mat-table [dataSource]="dataSource" class="tabla">
     <ng-container matColumnDef="numeroVenta">
       <th mat-header-cell *matHeaderCellDef>Número</th>
-      <td mat-cell *matCellDef="let v">{{ v.numeroVenta }}</td>
+      <td mat-cell *matCellDef="let v"><a [routerLink]="['/ventas', v.idVenta]">{{ v.numeroVenta }}</a></td>
     </ng-container>
     <ng-container matColumnDef="fecha">
       <th mat-header-cell *matHeaderCellDef>Fecha</th>

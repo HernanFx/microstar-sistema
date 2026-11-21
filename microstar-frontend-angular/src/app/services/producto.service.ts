@@ -17,8 +17,18 @@ export class ProductoService {
     return this.http.get<Producto[]>(this.url, { params });
   }
 
+  // HU-06
+  detalle(id: number): Observable<Producto> {
+    return this.http.get<Producto>(`${this.url}/${id}`);
+  }
+
   // HU-07: registrar un producto nuevo
   insert(p: { codigo: string; nombre: string; precio: number; stockMinimo: number }): Observable<Producto> {
     return this.http.post<Producto>(this.url, p);
+  }
+
+  // HU-08
+  actualizarPrecio(id: number, precio: number): Observable<Producto> {
+    return this.http.patch<Producto>(`${this.url}/${id}/precio`, { precio });
   }
 }

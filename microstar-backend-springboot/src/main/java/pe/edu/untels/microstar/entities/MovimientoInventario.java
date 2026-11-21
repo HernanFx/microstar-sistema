@@ -22,7 +22,7 @@ public class MovimientoInventario {
     @JoinColumn(name = "id_proveedor")
     private Proveedor proveedor;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_venta")
     private Venta venta;
 

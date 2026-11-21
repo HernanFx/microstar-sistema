@@ -16,6 +16,11 @@ export class VentaService {
     return this.http.post<Venta>(this.url, { detalles });
   }
 
+  // HU-18
+  detalle(id: number): Observable<Venta> {
+    return this.http.get<Venta>(`${this.url}/${id}`);
+  }
+
   // HU-17
   list(desde: string = '', hasta: string = ''): Observable<Venta[]> {
     let params = new HttpParams();

@@ -10,4 +10,6 @@ public interface IVentaService {
     Venta registrar(VentaInsertDTO dto);
 
     List<Venta> list(LocalDate desde, LocalDate hasta);
+
+    Venta listId(Long id);
 }

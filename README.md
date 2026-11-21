@@ -58,3 +58,4 @@ Usuarios de prueba (contraseña `123456`): `admin` (Administrador), `vendedor` (
 |---|---|---|
 | Sprint 1 – Análisis y Diseño | v0.1.0 | [docs/sprints/sprint-1.md](docs/sprints/sprint-1.md) |
 | Sprint 2 – Desarrollo e Integración | v0.2.0 | [docs/sprints/sprint-2.md](docs/sprints/sprint-2.md) |
+| Sprint 3 – Refinamiento y Seguridad | v0.3.0 | [docs/sprints/sprint-3.md](docs/sprints/sprint-3.md) |

@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,7 +13,7 @@ import { mensajeError } from '../../../services/mensaje';
 
 @Component({
   selector: 'app-ventalistcomponent',
-  imports: [CurrencyPipe, DatePipe, FormsModule, MatTableModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [CurrencyPipe, DatePipe, FormsModule, RouterLink, MatTableModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './ventalistcomponent.html',
 })
 export class Ventalistcomponent implements OnInit {

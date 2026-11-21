@@ -54,3 +54,15 @@
 .campo-ancho {
   min-width: 380px;
 }
+
+/* RNF-03: la interfaz se adapta a pantallas de 768 y 1366 pixeles */
+@media (max-width: 900px) {
+  .campo-ancho {
+    min-width: 100%;
+  }
+
+  .tabla-simple {
+    display: block;
+    overflow-x: auto;
+  }
+}

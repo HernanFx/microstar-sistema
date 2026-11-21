@@ -20,4 +20,14 @@ export class MovimientoService {
   salida(d: { idProducto: number; cantidad: number; motivo: string; idProveedor?: number | null }): Observable<Movimiento> {
     return this.http.post<Movimiento>(`${this.url}/salida`, d);
   }
+
+  // HU-09
+  ajuste(d: { idProducto: number; cantidadContada: number; motivo: string }): Observable<Movimiento> {
+    return this.http.post<Movimiento>(`${this.url}/ajuste`, d);
+  }
+
+  // HU-25
+  kardex(idProducto: number): Observable<Movimiento[]> {
+    return this.http.get<Movimiento[]>(`${this.url}/kardex/${idProducto}`);
+  }
 }
