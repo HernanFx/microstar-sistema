@@ -10,7 +10,7 @@ Sistema de Gestión de Ventas e Inventario de MicroStar: backend Spring Boot, fr
 - Un commit y una etiqueta por Sprint: v0.1.0, v0.2.0, v0.3.0 y v1.0.0.
 
 ## Estado
-Sprint 1 terminado (v0.1.0).
+Sprint 1 (v0.1.0) y Sprint 2 (v0.2.0) terminados. Pantallas con `signal` porque Angular 21 no detecta solo los cambios asíncronos.
 
 ## Próximos pasos
-Sprint 2: productos, proveedores, consulta de RUC, entradas, salidas y ventas.
+Sprint 3: detalle de producto y venta, precio, ajuste, kardex, bloqueo de ventas simultáneas, usuarios, seguridad e interfaz.

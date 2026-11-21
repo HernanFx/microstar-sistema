@@ -1,0 +1,52 @@
+<div class="pagina">
+  <h1 class="titulo">Registrar venta</h1>
+
+  @if (registrada(); as v) {
+    <div class="exito">
+      <h2>Venta {{ v.numeroVenta }} registrada</h2>
+      <p>Vendedor: {{ v.vendedor }} · Total: {{ v.total | currency: 'PEN' : 'S/ ' }}</p>
+    </div>
+    <button mat-flat-button (click)="nueva()">Nueva venta</button>
+  } @else {
+    <div class="botones">
+      <mat-form-field appearance="outline" class="campo-ancho">
+        <mat-label>Producto</mat-label>
+        <mat-select [(ngModel)]="seleccion" name="seleccion">
+          @for (p of productos(); track p.idProducto) {
+            <mat-option [value]="p">{{ p.codigo }} · {{ p.nombre }} ({{ p.stock }} en stock)</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Cantidad</mat-label>
+        <input matInput type="number" min="1" step="1" [(ngModel)]="cantidad" name="cantidad" />
+      </mat-form-field>
+      <button mat-stroked-button type="button" (click)="agregar()">Agregar</button>
+    </div>
+
+    <table class="tabla tabla-simple">
+      <thead>
+        <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (l of lineas; track l.producto.idProducto) {
+          <tr>
+            <td>{{ l.producto.codigo }} · {{ l.producto.nombre }}</td>
+            <td>{{ l.producto.precio | currency: 'PEN' : 'S/ ' }}</td>
+            <td><input type="number" min="1" step="1" [(ngModel)]="l.cantidad" [name]="'c' + l.producto.idProducto" class="cantidad" /></td>
+            <td>{{ l.producto.precio * l.cantidad | currency: 'PEN' : 'S/ ' }}</td>
+            <td><button mat-icon-button (click)="quitar(l)" aria-label="Quitar producto"><mat-icon>delete</mat-icon></button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5">Agregue productos a la venta.</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <h2>Total: {{ total() | currency: 'PEN' : 'S/ ' }}</h2>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button mat-flat-button [disabled]="lineas.length === 0" (click)="registrar()">Registrar venta</button>
+  }
+</div>

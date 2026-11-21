@@ -16,4 +16,9 @@ export class ProductoService {
     const params = buscar ? new HttpParams().set('buscar', buscar) : undefined;
     return this.http.get<Producto[]>(this.url, { params });
   }
+
+  // HU-07: registrar un producto nuevo
+  insert(p: { codigo: string; nombre: string; precio: number; stockMinimo: number }): Observable<Producto> {
+    return this.http.post<Producto>(this.url, p);
+  }
 }

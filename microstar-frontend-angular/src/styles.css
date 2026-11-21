@@ -32,4 +32,25 @@
 .botones {
   display: flex;
   gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.tabla-simple {
+  border-collapse: collapse;
+}
+
+.tabla-simple th,
+.tabla-simple td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cantidad {
+  width: 70px;
+}
+
+.campo-ancho {
+  min-width: 380px;
 }

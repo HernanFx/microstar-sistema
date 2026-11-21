@@ -29,6 +29,10 @@ export class Menucomponent {
   opciones: Opcion[] = [
     { texto: 'Inicio', ruta: '/', roles: TODOS },
     { texto: 'Productos', ruta: '/productos', roles: TODOS },
+    { texto: 'Nueva venta', ruta: '/ventas/nueva', roles: ['ADMINISTRADOR', 'VENDEDOR'] },
+    { texto: 'Ventas', ruta: '/ventas', roles: ['ADMINISTRADOR', 'VENDEDOR'] },
+    { texto: 'Inventario', ruta: '/inventario', roles: ['ADMINISTRADOR', 'ALMACENERO'] },
+    { texto: 'Proveedores', ruta: '/proveedores', roles: ['ADMINISTRADOR', 'ALMACENERO'] },
   ];
 
   visibles(): Opcion[] {

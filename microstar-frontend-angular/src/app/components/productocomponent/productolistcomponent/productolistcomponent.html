@@ -7,10 +7,13 @@
       <input matInput [(ngModel)]="buscar" name="buscar" />
     </mat-form-field>
     <button mat-flat-button type="submit">Buscar</button>
+    @if (auth.tieneRol('ADMINISTRADOR')) {
+      <a mat-stroked-button routerLink="/productos/nuevo">Registrar producto</a>
+    }
   </form>
 
-  @if (error) {
-    <p class="error">{{ error }}</p>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
   }
 
   <table mat-table [dataSource]="dataSource" class="tabla">

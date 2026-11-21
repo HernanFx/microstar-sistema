@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -19,14 +19,14 @@ export class Logincomponent {
 
   nombreUsuario = '';
   contrasena = '';
-  error = '';
+  error = signal('');
   modoPruebas = !SEGURIDAD_ACTIVA;
 
   ingresar(): void {
-    this.error = '';
+    this.error.set('');
     this.auth.login(this.nombreUsuario, this.contrasena).subscribe({
       next: () => this.router.navigate(['/']),
-      error: (e) => (this.error = e.error?.mensaje ?? 'No se pudo conectar con el servidor'),
+      error: (e) => this.error.set(e.error?.mensaje ?? 'No se pudo conectar con el servidor'),
     });
   }
 }

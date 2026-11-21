@@ -1,0 +1,55 @@
+<div class="pagina">
+  <h1 class="titulo">Entradas y salidas de mercadería</h1>
+
+  <mat-button-toggle-group [(ngModel)]="tipo" name="tipo" aria-label="Tipo de movimiento">
+    <mat-button-toggle value="ENTRADA">Entrada</mat-button-toggle>
+    <mat-button-toggle value="SALIDA">Salida (merma o devolución)</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <form class="formulario" (ngSubmit)="registrar()">
+    <mat-form-field appearance="outline">
+      <mat-label>Producto *</mat-label>
+      <mat-select [(ngModel)]="datos.idProducto" name="idProducto" required>
+        @for (p of productos(); track p.idProducto) {
+          <mat-option [value]="p.idProducto">{{ p.codigo }} · {{ p.nombre }}</mat-option>
+        }
+      </mat-select>
+      @if (stockActual() !== null) {
+        <mat-hint>Stock actual: {{ stockActual() }}</mat-hint>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Proveedor {{ tipo === 'ENTRADA' ? '*' : '(opcional)' }}</mat-label>
+      <mat-select [(ngModel)]="datos.idProveedor" name="idProveedor">
+        @for (p of proveedores(); track p.idProveedor) {
+          <mat-option [value]="p.idProveedor">{{ p.razonSocial }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Cantidad *</mat-label>
+      <input matInput type="number" min="1" [(ngModel)]="datos.cantidad" name="cantidad" required />
+    </mat-form-field>
+
+    @if (tipo === 'SALIDA') {
+      <mat-form-field appearance="outline">
+        <mat-label>Motivo *</mat-label>
+        <input matInput [(ngModel)]="datos.motivo" name="motivo" required />
+      </mat-form-field>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    @if (ultimo(); as u) {
+      <p class="exito">
+        {{ u.tipo }} registrada: {{ u.producto }}, cantidad {{ u.cantidad }}. Stock resultante: {{ u.stockResultante }}.
+      </p>
+    }
+    <div class="botones">
+      <button mat-flat-button type="submit">Registrar {{ tipo === 'ENTRADA' ? 'entrada' : 'salida' }}</button>
+    </div>
+  </form>
+</div>

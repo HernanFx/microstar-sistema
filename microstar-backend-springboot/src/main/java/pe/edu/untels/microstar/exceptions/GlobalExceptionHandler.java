@@ -3,6 +3,7 @@ package pe.edu.untels.microstar.exceptions;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -34,6 +35,12 @@ public class GlobalExceptionHandler {
                 .findFirst()
                 .orElse("Datos no válidos");
         return respuesta(HttpStatus.BAD_REQUEST, mensaje, request);
+    }
+
+    // RNF-03: mensaje comprensible cuando el cuerpo de la peticion no se puede leer
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> noLegible(HttpMessageNotReadableException ex, HttpServletRequest request) {
+        return respuesta(HttpStatus.BAD_REQUEST, "El formato de los datos enviados no es válido", request);
     }
 
     // HU-01: mensaje generico, sin indicar si fallo el usuario o la contrasena

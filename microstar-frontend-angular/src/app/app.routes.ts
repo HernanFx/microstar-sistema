@@ -2,11 +2,25 @@ import { Routes } from '@angular/router';
 import { Homecomponent } from './components/homecomponent/homecomponent';
 import { Logincomponent } from './components/logincomponent/logincomponent';
 import { Productolistcomponent } from './components/productocomponent/productolistcomponent/productolistcomponent';
-import { authGuard } from './guards/auth.guard';
+import { Productoinsertcomponent } from './components/productocomponent/productoinsertcomponent/productoinsertcomponent';
+import { Proveedorcomponent } from './components/proveedorcomponent/proveedorcomponent';
+import { Inventariocomponent } from './components/inventariocomponent/inventariocomponent';
+import { Ventainsertcomponent } from './components/ventacomponent/ventainsertcomponent/ventainsertcomponent';
+import { Ventalistcomponent } from './components/ventacomponent/ventalistcomponent/ventalistcomponent';
+import { authGuard, rolGuard } from './guards/auth.guard';
+
+const ADMIN = ['ADMINISTRADOR'];
+const ALMACEN = ['ADMINISTRADOR', 'ALMACENERO'];
+const VENTAS = ['ADMINISTRADOR', 'VENDEDOR'];
 
 export const routes: Routes = [
   { path: 'login', component: Logincomponent },
   { path: '', component: Homecomponent, canActivate: [authGuard] },
   { path: 'productos', component: Productolistcomponent, canActivate: [authGuard] },
+  { path: 'productos/nuevo', component: Productoinsertcomponent, canActivate: [authGuard, rolGuard], data: { roles: ADMIN } },
+  { path: 'proveedores', component: Proveedorcomponent, canActivate: [authGuard, rolGuard], data: { roles: ALMACEN } },
+  { path: 'inventario', component: Inventariocomponent, canActivate: [authGuard, rolGuard], data: { roles: ALMACEN } },
+  { path: 'ventas/nueva', component: Ventainsertcomponent, canActivate: [authGuard, rolGuard], data: { roles: VENTAS } },
+  { path: 'ventas', component: Ventalistcomponent, canActivate: [authGuard, rolGuard], data: { roles: VENTAS } },
   { path: '**', redirectTo: '' },
 ];

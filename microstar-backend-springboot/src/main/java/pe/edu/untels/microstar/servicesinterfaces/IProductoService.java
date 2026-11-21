@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface IProductoService {
     List<Producto> list(String buscar);
+
+    Producto insert(Producto producto);
 }

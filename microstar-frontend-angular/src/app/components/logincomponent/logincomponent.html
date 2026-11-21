@@ -17,8 +17,8 @@
       <input matInput type="password" [(ngModel)]="contrasena" name="contrasena" required />
     </mat-form-field>
 
-    @if (error) {
-      <p class="error">{{ error }}</p>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
     }
 
     <button mat-flat-button type="submit">Ingresar</button>
