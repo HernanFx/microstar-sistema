@@ -1,0 +1,19 @@
+# Backend (Spring Boot)
+microstar-backend-springboot/target/
+microstar-backend-springboot/.idea/
+*.iml
+*.log
+
+# Frontend (Angular)
+microstar-frontend-angular/node_modules/
+microstar-frontend-angular/dist/
+microstar-frontend-angular/.angular/
+microstar-frontend-angular/.idea/
+
+# Variables de entorno y secretos
+.env
+*.env
+
+# Sistema
+.DS_Store
+Thumbs.db

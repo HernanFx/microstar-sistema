@@ -1,0 +1,35 @@
+/* Estilos comunes de todas las pantallas */
+.pagina {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.titulo {
+  color: #312e81;
+}
+
+.tabla {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.exito {
+  color: #0f766e;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+  gap: 4px;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+}

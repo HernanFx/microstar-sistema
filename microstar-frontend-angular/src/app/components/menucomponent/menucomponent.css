@@ -1,0 +1,34 @@
+.barra {
+  background: #312e81;
+  color: #ffffff;
+  gap: 8px;
+}
+
+.barra mat-icon {
+  color: #ffffff;
+}
+
+.titulo {
+  font-weight: 500;
+  margin-right: 16px;
+}
+
+.enlaces a {
+  color: #ffffff;
+}
+
+.espacio {
+  flex: 1 1 auto;
+}
+
+.modo {
+  background: #14b8a6;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+}
+
+.usuario {
+  font-size: 0.9rem;
+}

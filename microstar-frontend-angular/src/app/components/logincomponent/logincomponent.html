@@ -1,0 +1,26 @@
+<div class="login-container">
+  <form class="login-card" (ngSubmit)="ingresar()">
+    <h1>MicroStar</h1>
+    <p class="subtitulo">Sistema de Gestión de Ventas e Inventario</p>
+
+    @if (modoPruebas) {
+      <p class="aviso">Modo pruebas: el sistema no exige iniciar sesión.</p>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>Usuario</mat-label>
+      <input matInput [(ngModel)]="nombreUsuario" name="nombreUsuario" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña</mat-label>
+      <input matInput type="password" [(ngModel)]="contrasena" name="contrasena" required />
+    </mat-form-field>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button mat-flat-button type="submit">Ingresar</button>
+  </form>
+</div>

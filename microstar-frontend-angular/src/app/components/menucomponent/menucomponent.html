@@ -1,0 +1,26 @@
+<mat-menu #menu="matMenu">
+  @for (o of visibles(); track o.ruta) {
+    <button mat-menu-item [routerLink]="o.ruta">{{ o.texto }}</button>
+  }
+</mat-menu>
+
+<mat-toolbar class="barra">
+  <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Abrir el menú">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="titulo">MicroStar</span>
+  <nav class="enlaces">
+    @for (o of visibles(); track o.ruta) {
+      <a mat-button [routerLink]="o.ruta">{{ o.texto }}</a>
+    }
+  </nav>
+  <span class="espacio"></span>
+  @if (modoPruebas) {
+    <span class="modo">Modo pruebas</span>
+  } @else {
+    <span class="usuario">{{ auth.usuario() }} · {{ auth.rol() }}</span>
+    <button mat-icon-button (click)="auth.logout()" aria-label="Cerrar sesión">
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
+</mat-toolbar>
