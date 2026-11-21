@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 // Tabla movimientos_inventario (kardex): ENTRADA, SALIDA, AJUSTE, VENTA o ANULACION
 @Entity
-@Table(name = "movimientos_inventario")
+@Table(name = "movimientos_inventario", indexes = @Index(name = "idx_movimientos_producto", columnList = "id_producto"))
 public class MovimientoInventario {
 
     @Id

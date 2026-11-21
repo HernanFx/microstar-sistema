@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import pe.edu.untels.microstar.dtos.AnulacionDTO;
 import pe.edu.untels.microstar.dtos.VentaDTO;
 import pe.edu.untels.microstar.dtos.VentaInsertDTO;
 import pe.edu.untels.microstar.securities.Roles;
@@ -43,5 +44,12 @@ public class VentaController {
             @RequestParam(name = "desde", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam(name = "hasta", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
         return ResponseEntity.ok(vS.list(desde, hasta).stream().map(VentaDTO::de).toList());
+    }
+
+    // HU-20: anular una venta (solo Administrador; la regla del metodo reemplaza la de la clase)
+    @PatchMapping("/{id}/anular")
+    @PreAuthorize(Roles.SOLO_ADMIN)
+    public ResponseEntity<VentaDTO> anular(@PathVariable("id") Long id, @Valid @RequestBody AnulacionDTO dto) {
+        return ResponseEntity.ok(VentaDTO.de(vS.anular(id, dto.getMotivo())));
     }
 }

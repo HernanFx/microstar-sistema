@@ -21,6 +21,11 @@ export class VentaService {
     return this.http.get<Venta>(`${this.url}/${id}`);
   }
 
+  // HU-20: solo el Administrador
+  anular(id: number, motivo: string): Observable<Venta> {
+    return this.http.patch<Venta>(`${this.url}/${id}/anular`, { motivo });
+  }
+
   // HU-17
   list(desde: string = '', hasta: string = ''): Observable<Venta[]> {
     let params = new HttpParams();

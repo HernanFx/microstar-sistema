@@ -21,6 +21,10 @@ public interface IProductoRepository extends JpaRepository<Producto, Long> {
 
     boolean existsByCodigo(String codigo);
 
+    // HU-10: productos cuyo stock es menor o igual a su stock minimo
+    @Query("select p from Producto p where p.stock <= p.stockMinimo order by p.stock asc, p.nombre asc")
+    List<Producto> findStockBajo();
+
     // HU-19 y ADR-05: bloquea la fila del producto hasta terminar la transaccion
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from Producto p where p.idProducto = :id")

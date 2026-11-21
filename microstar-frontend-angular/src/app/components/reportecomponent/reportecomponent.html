@@ -1,0 +1,67 @@
+<div class="pagina">
+  <h1 class="titulo">Reportes</h1>
+
+  <h2>Productos con stock bajo</h2>
+  @if (errorStock()) {
+    <p class="error">{{ errorStock() }}</p>
+  } @else if (stockBajo().length === 0) {
+    <p>No hay productos con stock bajo.</p>
+  } @else {
+    <table class="tabla tabla-simple">
+      <thead>
+        <tr><th>Código</th><th>Producto</th><th>Stock</th><th>Stock mínimo</th></tr>
+      </thead>
+      <tbody>
+        @for (p of stockBajo(); track p.idProducto) {
+          <tr>
+            <td>{{ p.codigo }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.stock }}</td>
+            <td>{{ p.stockMinimo }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @if (auth.tieneRol('ADMINISTRADOR')) {
+    <h2>Ventas por periodo</h2>
+    <form class="botones" (ngSubmit)="cargarVentas()">
+      <mat-form-field appearance="outline">
+        <mat-label>Desde</mat-label>
+        <input matInput type="date" [(ngModel)]="desde" name="desde" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Hasta</mat-label>
+        <input matInput type="date" [(ngModel)]="hasta" name="hasta" />
+      </mat-form-field>
+      <button mat-flat-button type="submit">Generar</button>
+    </form>
+
+    @if (errorVentas()) {
+      <p class="error">{{ errorVentas() }}</p>
+    }
+    @if (reporte(); as r) {
+      <p>
+        Periodo: {{ r.desde | date: 'dd/MM/yyyy' }} al {{ r.hasta | date: 'dd/MM/yyyy' }} ·
+        Ventas: <strong>{{ r.cantidadVentas }}</strong> ·
+        Monto total: <strong>{{ r.montoTotal | currency: 'PEN' : 'S/ ' }}</strong> ·
+        Anuladas (no suman): {{ r.ventasAnuladas }}
+      </p>
+      <table class="tabla tabla-simple">
+        <thead>
+          <tr><th>Vendedor</th><th>Ventas</th><th>Monto</th></tr>
+        </thead>
+        <tbody>
+          @for (v of r.porVendedor; track v.vendedor) {
+            <tr>
+              <td>{{ v.vendedor }}</td>
+              <td>{{ v.cantidadVentas }}</td>
+              <td>{{ v.montoTotal | currency: 'PEN' : 'S/ ' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+</div>

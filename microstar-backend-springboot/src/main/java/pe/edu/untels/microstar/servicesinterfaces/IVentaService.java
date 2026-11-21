@@ -12,4 +12,6 @@ public interface IVentaService {
     List<Venta> list(LocalDate desde, LocalDate hasta);
 
     Venta listId(Long id);
+
+    Venta anular(Long id, String motivo);
 }

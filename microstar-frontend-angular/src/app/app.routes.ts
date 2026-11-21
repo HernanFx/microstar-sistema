@@ -11,6 +11,7 @@ import { Ventainsertcomponent } from './components/ventacomponent/ventainsertcom
 import { Ventalistcomponent } from './components/ventacomponent/ventalistcomponent/ventalistcomponent';
 import { Ventadetailcomponent } from './components/ventacomponent/ventadetailcomponent/ventadetailcomponent';
 import { Usuariocomponent } from './components/usuariocomponent/usuariocomponent';
+import { Reportecomponent } from './components/reportecomponent/reportecomponent';
 import { authGuard, rolGuard } from './guards/auth.guard';
 
 const ADMIN = ['ADMINISTRADOR'];
@@ -30,5 +31,6 @@ export const routes: Routes = [
   { path: 'ventas/:id', component: Ventadetailcomponent, canActivate: [authGuard, rolGuard], data: { roles: VENTAS } },
   { path: 'ventas', component: Ventalistcomponent, canActivate: [authGuard, rolGuard], data: { roles: VENTAS } },
   { path: 'usuarios', component: Usuariocomponent, canActivate: [authGuard, rolGuard], data: { roles: ADMIN } },
+  { path: 'reportes', component: Reportecomponent, canActivate: [authGuard, rolGuard], data: { roles: ALMACEN } },
   { path: '**', redirectTo: '' },
 ];

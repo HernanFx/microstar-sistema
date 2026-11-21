@@ -9,7 +9,7 @@ import java.util.List;
 
 // Tabla ventas: estado REGISTRADA o ANULADA
 @Entity
-@Table(name = "ventas")
+@Table(name = "ventas", indexes = @Index(name = "idx_ventas_fecha", columnList = "fecha"))
 public class Venta {
 
     @Id

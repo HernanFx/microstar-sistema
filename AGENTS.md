@@ -10,7 +10,8 @@ Sistema de Gestión de Ventas e Inventario de MicroStar: backend Spring Boot, fr
 - Un commit y una etiqueta por Sprint: v0.1.0, v0.2.0, v0.3.0 y v1.0.0.
 
 ## Estado
-Sprint 1 (v0.1.0), Sprint 2 (v0.2.0) y Sprint 3 (v0.3.0) terminados. Pantallas con `signal` porque Angular 21 no detecta solo los cambios asíncronos.
+Sprints 1 a 4 terminados (v0.1.0, v0.2.0, v0.3.0 y v1.0.0). Pantallas con `signal` porque Angular 21 no detecta solo los cambios asíncronos.
 
 ## Próximos pasos
-Sprint 4: HU-10 stock bajo, HU-26 reporte por periodo, HU-20 anulación, RNF-01/04/05, TS-08, TS-10, TS-11.
+- Configurar el proveedor de la API de RUC (`RUC_API_URL`, `RUC_API_TOKEN`).
+- Actualizar el documento del trabajo: ya existe código (RES-07, CC-07, D-11).

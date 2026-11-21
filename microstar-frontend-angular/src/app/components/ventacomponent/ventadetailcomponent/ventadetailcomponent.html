@@ -22,8 +22,23 @@
       </tbody>
     </table>
     <h2>Total: {{ v.total | currency: 'PEN' : 'S/ ' }}</h2>
+
+    @if (v.estado === 'ANULADA') {
+      <p>Anulada el {{ v.fechaAnulacion | date: 'dd/MM/yyyy HH:mm' }}. Motivo: {{ v.motivoAnulacion }}</p>
+    } @else if (auth.tieneRol('ADMINISTRADOR')) {
+      <form class="botones" (ngSubmit)="anular()">
+        <mat-form-field appearance="outline" class="campo-ancho">
+          <mat-label>Motivo de la anulación</mat-label>
+          <input matInput [(ngModel)]="motivo" name="motivo" maxlength="200" required />
+        </mat-form-field>
+        <button mat-flat-button type="submit">Anular venta</button>
+      </form>
+    }
   }
   @if (error()) {
     <p class="error">{{ error() }}</p>
+  }
+  @if (exito()) {
+    <p class="exito">{{ exito() }}</p>
   }
 </div>

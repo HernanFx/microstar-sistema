@@ -34,6 +34,7 @@ export class Menucomponent {
     { texto: 'Inventario', ruta: '/inventario', roles: ['ADMINISTRADOR', 'ALMACENERO'] },
     { texto: 'Kardex', ruta: '/kardex', roles: ['ADMINISTRADOR', 'ALMACENERO'] },
     { texto: 'Proveedores', ruta: '/proveedores', roles: ['ADMINISTRADOR', 'ALMACENERO'] },
+    { texto: 'Reportes', ruta: '/reportes', roles: ['ADMINISTRADOR', 'ALMACENERO'] },
     { texto: 'Usuarios', ruta: '/usuarios', roles: ['ADMINISTRADOR'] },
   ];
 

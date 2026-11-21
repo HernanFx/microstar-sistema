@@ -10,7 +10,8 @@ Proyecto del curso de Ingeniería de Software (UNTELS). Sistema web interno para
 | `microstar-frontend-angular` | Aplicación web | Angular 21 y TypeScript |
 | `docs/base-de-datos` | Esquema de la base de datos `bdmicrostar` | PostgreSQL |
 | `docs/sprints` | Avance documentado de cada Sprint | Markdown |
-| `docs/pruebas` | Scripts de prueba de cada Sprint | Bash y curl |
+| `docs/pruebas` | Scripts de prueba de cada Sprint y estrategia de pruebas | Bash y curl |
+| `docs/despliegue` | Entorno de despliegue y respaldo diario | Markdown y PowerShell |
 
 ## Requisitos
 
@@ -59,3 +60,4 @@ Usuarios de prueba (contraseña `123456`): `admin` (Administrador), `vendedor` (
 | Sprint 1 – Análisis y Diseño | v0.1.0 | [docs/sprints/sprint-1.md](docs/sprints/sprint-1.md) |
 | Sprint 2 – Desarrollo e Integración | v0.2.0 | [docs/sprints/sprint-2.md](docs/sprints/sprint-2.md) |
 | Sprint 3 – Refinamiento y Seguridad | v0.3.0 | [docs/sprints/sprint-3.md](docs/sprints/sprint-3.md) |
+| Sprint 4 – Reportes, Calidad y Cierre | v1.0.0 | [docs/sprints/sprint-4.md](docs/sprints/sprint-4.md) |

@@ -117,4 +117,40 @@ public class VentaServiceImplement implements IVentaService {
         }
         return vR.findByFechaBetweenOrderByFechaDesc(inicio, fin);
     }
+
+    // HU-20: la venta pasa a ANULADA, el stock se restituye y el kardex registra el movimiento ANULACION
+    @Override
+    @Transactional
+    public Venta anular(Long id, String motivo) {
+        Venta v = vR.findByIdParaActualizar(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Venta no encontrada con id: " + id));
+        if ("ANULADA".equals(v.getEstado())) {
+            throw new BusinessRuleException("La venta " + v.getNumeroVenta() + " ya fue anulada.");
+        }
+        Usuario admin = usuarioActual.obtener();
+        LocalDateTime ahora = LocalDateTime.now();
+        v.setEstado("ANULADA");
+        v.setMotivoAnulacion(motivo.trim());
+        v.setFechaAnulacion(ahora);
+
+        // mismo orden de bloqueo que el registro de ventas (HU-19)
+        Map<Long, Integer> cantidades = new TreeMap<>();
+        v.getDetalles().forEach(d -> cantidades.merge(d.getProducto().getIdProducto(), d.getCantidad(), Integer::sum));
+        for (Map.Entry<Long, Integer> e : cantidades.entrySet()) {
+            Producto p = pR.findByIdParaActualizar(e.getKey())
+                    .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con id: " + e.getKey()));
+            p.setStock(p.getStock() + e.getValue());
+            MovimientoInventario m = new MovimientoInventario();
+            m.setProducto(p);
+            m.setVenta(v);
+            m.setUsuario(admin);
+            m.setTipo("ANULACION");
+            m.setCantidad(e.getValue());
+            m.setStockResultante(p.getStock());
+            m.setMotivo(motivo.trim());
+            m.setFecha(ahora);
+            mR.save(m);
+        }
+        return v;
+    }
 }
