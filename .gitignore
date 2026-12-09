@@ -20,3 +20,6 @@ Thumbs.db
 
 # Pantallas copiadas al construir el contenedor
 microstar-backend-springboot/src/main/resources/static/
+
+.vercel
+.env*
