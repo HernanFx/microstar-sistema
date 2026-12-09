@@ -6,7 +6,7 @@
 Navegador --> Vercel (un contenedor: pantallas Angular + API Spring Boot) --> Supabase (PostgreSQL)
 ```
 
-- **Vercel** corre el `Dockerfile` de la raíz del repositorio. Ese archivo compila Angular, mete las pantallas dentro de Spring Boot y arranca el programa. Todo queda en una sola dirección: las pantallas en `/` y la API en `/api`.
+- **Vercel** corre el `Dockerfile.vercel` de la raíz del repositorio. Ese archivo compila Angular, mete las pantallas dentro de Spring Boot y arranca el programa. Todo queda en una sola dirección: las pantallas en `/` y la API en `/api`.
 - **Supabase** solo guarda los datos. Spring Boot se conecta a su PostgreSQL como a cualquier base de datos y crea las tablas al iniciar.
 
 > Importante: la URL del proyecto y la `anon key` de Supabase sirven para su API REST. Spring Boot **no** las usa; usa la conexión directa a PostgreSQL (host, usuario y contraseña de la base de datos).
