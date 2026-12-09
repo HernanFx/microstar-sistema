@@ -64,11 +64,13 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(origenFrontend));
+        // Se aceptan varios origenes separados por coma (desarrollo local y dominio desplegado)
+        config.setAllowedOrigins(List.of(origenFrontend.split("\\s*,\\s*")));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);
+        // Solo la API necesita CORS; las pantallas de Angular se sirven desde el mismo dominio
+        source.registerCorsConfiguration("/api/**", config);
         return source;
     }
 }
