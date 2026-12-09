@@ -17,3 +17,6 @@ microstar-frontend-angular/.idea/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Pantallas copiadas al construir el contenedor
+microstar-backend-springboot/src/main/resources/static/
