@@ -1,5 +1,6 @@
 <div class="pagina">
   <h1 class="titulo">Kardex de producto</h1>
+  <p class="descripcion">Cada entrada, salida, venta, ajuste o anulación, con el stock que dejó.</p>
 
   <mat-form-field appearance="outline" class="campo-ancho">
     <mat-label>Producto</mat-label>
@@ -24,7 +25,7 @@
         @for (m of movimientos(); track m.idMovimiento) {
           <tr>
             <td>{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
-            <td>{{ m.tipo }}</td>
+            <td><span class="chip" [class.chip-ok]="m.cantidad > 0" [class.chip-alerta]="m.cantidad < 0">{{ m.tipo }}</span></td>
             <td>{{ m.cantidad > 0 ? '+' : '' }}{{ m.cantidad }}</td>
             <td>{{ m.stockResultante }}</td>
             <td>{{ m.usuario }}</td>

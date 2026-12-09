@@ -1,9 +1,136 @@
-.inicio {
-  max-width: 900px;
-  margin: 48px auto;
-  padding: 0 16px;
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-h1 {
-  color: #312e81;
+.descripcion::first-letter {
+  text-transform: uppercase;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+  background: var(--ms-superficie);
+  border: 1px solid var(--ms-borde);
+  border-radius: var(--ms-radio);
+  box-shadow: var(--ms-sombra);
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 180px;
+  padding: 16px 20px;
+}
+
+.dato + .dato {
+  border-left: 1px solid var(--ms-borde);
+}
+
+.dato-etiqueta {
+  font-size: 0.82rem;
+  color: var(--ms-texto-2);
+}
+
+.dato-valor {
+  font-size: 1.45rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dato-alerta {
+  color: var(--ms-alerta);
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.bloque-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.bloque-cabecera h2 {
+  margin: 0;
+}
+
+.bloque .tabla {
+  margin-top: 8px;
+}
+
+.nombre {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ms-texto-2);
+}
+
+.chip {
+  margin-left: 6px;
+}
+
+.accesos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.acceso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--ms-borde);
+  border-radius: var(--ms-radio);
+  background: var(--ms-superficie);
+  color: var(--ms-texto);
+  text-decoration: none;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.acceso:hover {
+  border-color: #c7cbe6;
+  box-shadow: var(--ms-sombra);
+}
+
+.acceso:focus-visible {
+  outline: 2px solid var(--ms-primario);
+  outline-offset: 2px;
+}
+
+.acceso mat-icon {
+  color: var(--ms-primario);
+}
+
+.acceso-texto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.acceso-texto span {
+  font-size: 0.82rem;
+  color: var(--ms-texto-2);
+}
+
+.acceso .acceso-flecha {
+  color: var(--ms-texto-2);
+}
+
+@media (max-width: 600px) {
+  .dato + .dato {
+    border-left: 0;
+    border-top: 1px solid var(--ms-borde);
+  }
 }

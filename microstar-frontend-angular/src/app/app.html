@@ -1,2 +1,22 @@
-<app-menucomponent></app-menucomponent>
-<router-outlet></router-outlet>
+@if (conMenu()) {
+  <div class="shell" [class.menu-abierto]="menuAbierto()">
+    <aside class="lateral" aria-label="Menú principal">
+      <app-menucomponent (navegar)="menuAbierto.set(false)"></app-menucomponent>
+    </aside>
+    <button class="velo" type="button" aria-label="Cerrar el menú" (click)="menuAbierto.set(false)"></button>
+
+    <div class="contenido">
+      <header class="barra-movil">
+        <button mat-icon-button type="button" aria-label="Abrir el menú" (click)="menuAbierto.set(true)">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="barra-movil-marca">MicroStar</span>
+      </header>
+      <main>
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+} @else {
+  <router-outlet></router-outlet>
+}

@@ -1,5 +1,6 @@
 <div class="pagina">
   <h1 class="titulo">Productos</h1>
+  <p class="descripcion">Precio vigente y stock disponible. Los productos en o bajo su stock mínimo se resaltan.</p>
 
   <form class="busqueda" (ngSubmit)="cargar()">
     <mat-form-field appearance="outline">
@@ -26,14 +27,23 @@
       <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
     </ng-container>
     <ng-container matColumnDef="precio">
-      <th mat-header-cell *matHeaderCellDef>Precio</th>
-      <td mat-cell *matCellDef="let p">{{ p.precio | currency: 'PEN' : 'S/ ' }}</td>
+      <th mat-header-cell *matHeaderCellDef class="numero">Precio</th>
+      <td mat-cell *matCellDef="let p" class="numero">{{ p.precio | currency: 'PEN' : 'S/ ' }}</td>
     </ng-container>
     <ng-container matColumnDef="stock">
-      <th mat-header-cell *matHeaderCellDef>Stock</th>
-      <td mat-cell *matCellDef="let p">{{ p.stock }}</td>
+      <th mat-header-cell *matHeaderCellDef class="numero">Stock</th>
+      <td mat-cell *matCellDef="let p" class="numero">
+        @if (p.stock <= p.stockMinimo) {
+          <span class="chip" [class.chip-error]="p.stock === 0" [class.chip-alerta]="p.stock > 0" [attr.title]="'Stock mínimo: ' + p.stockMinimo">{{ p.stock }}</span>
+        } @else {
+          {{ p.stock }}
+        }
+      </td>
     </ng-container>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    <tr class="mat-mdc-row sin-datos" *matNoDataRow>
+      <td class="mat-mdc-cell" [attr.colspan]="displayedColumns.length">No se encontraron productos con ese código o nombre.</td>
+    </tr>
   </table>
 </div>

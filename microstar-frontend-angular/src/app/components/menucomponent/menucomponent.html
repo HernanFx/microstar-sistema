@@ -1,26 +1,50 @@
-<mat-menu #menu="matMenu">
-  @for (o of visibles(); track o.ruta) {
-    <button mat-menu-item [routerLink]="o.ruta">{{ o.texto }}</button>
-  }
-</mat-menu>
+<div class="menu">
+  <a class="marca" routerLink="/" (click)="navegar.emit()">
+    <span class="marca-logo" aria-hidden="true"><mat-icon>storefront</mat-icon></span>
+    <span class="marca-texto">
+      <strong>MicroStar</strong>
+      <span>Ventas e inventario</span>
+    </span>
+  </a>
 
-<mat-toolbar class="barra">
-  <button mat-icon-button class="boton-menu" [matMenuTriggerFor]="menu" aria-label="Abrir el menú">
-    <mat-icon>menu</mat-icon>
-  </button>
-  <span class="titulo">MicroStar</span>
-  <nav class="enlaces">
-    @for (o of visibles(); track o.ruta) {
-      <a mat-button [routerLink]="o.ruta">{{ o.texto }}</a>
+  <nav>
+    @for (g of grupos; track g.nombre) {
+      @if (visibles(g).length > 0) {
+        <p class="grupo">{{ g.nombre }}</p>
+        @for (o of visibles(g); track o.ruta) {
+          <a
+            class="enlace"
+            [routerLink]="o.ruta"
+            routerLinkActive="activo"
+            [routerLinkActiveOptions]="{ exact: !!o.exacta }"
+            (click)="navegar.emit()"
+          >
+            <mat-icon aria-hidden="true">{{ o.icono }}</mat-icon>
+            <span>{{ o.texto }}</span>
+          </a>
+        }
+      }
     }
   </nav>
-  <span class="espacio"></span>
-  @if (modoPruebas) {
-    <span class="modo">Modo pruebas</span>
-  } @else {
-    <span class="usuario">{{ auth.usuario() }} · {{ auth.rol() }}</span>
-    <button mat-icon-button (click)="auth.logout()" aria-label="Cerrar sesión">
-      <mat-icon>logout</mat-icon>
-    </button>
-  }
-</mat-toolbar>
+
+  <div class="sesion">
+    @if (modoPruebas) {
+      <span class="modo">
+        <mat-icon aria-hidden="true">science</mat-icon>
+        Modo pruebas
+      </span>
+      <p class="sesion-nota">Sin inicio de sesión: todas las opciones visibles.</p>
+    } @else {
+      <div class="usuario">
+        <span class="avatar" aria-hidden="true">{{ auth.usuario().charAt(0).toUpperCase() }}</span>
+        <span class="usuario-datos">
+          <strong>{{ auth.usuario() }}</strong>
+          <span>{{ auth.rol() }}</span>
+        </span>
+        <button mat-icon-button type="button" (click)="auth.logout()" aria-label="Cerrar sesión">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+</div>

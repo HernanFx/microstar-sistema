@@ -1,7 +1,10 @@
 <div class="login-container">
   <form class="login-card" (ngSubmit)="ingresar()">
-    <h1>MicroStar</h1>
-    <p class="subtitulo">Sistema de Gestión de Ventas e Inventario</p>
+    <div class="login-marca">
+      <span class="login-logo" aria-hidden="true"><mat-icon>storefront</mat-icon></span>
+      <h1>MicroStar</h1>
+    </div>
+    <p class="subtitulo">Sistema de Gestión de Ventas e Inventario. Ingrese con su usuario asignado.</p>
 
     @if (modoPruebas) {
       <p class="aviso">Modo pruebas: el sistema no exige iniciar sesión.</p>

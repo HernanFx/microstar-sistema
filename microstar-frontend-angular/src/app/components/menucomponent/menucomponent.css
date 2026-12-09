@@ -1,49 +1,162 @@
-.barra {
-  background: #312e81;
-  color: #ffffff;
-  gap: 8px;
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 16px 12px;
+  box-sizing: border-box;
 }
 
-.barra mat-icon {
-  color: #ffffff;
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 20px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.titulo {
-  font-weight: 500;
-  margin-right: 16px;
+.marca-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ms-acento);
+  color: var(--ms-tinta);
 }
 
-.enlaces a {
-  color: #ffffff;
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
 
-.espacio {
-  flex: 1 1 auto;
+.marca-texto strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.marca-texto span {
+  font-size: 0.78rem;
+  color: var(--ms-tinta-suave);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.grupo {
+  margin: 16px 10px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ms-tinta-suave);
+}
+
+.enlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--ms-tinta-texto);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: background-color 150ms ease-out;
+}
+
+.enlace mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--ms-tinta-suave);
+}
+
+.enlace:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.enlace.activo {
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 600;
+}
+
+.enlace.activo mat-icon {
+  color: var(--ms-acento);
+}
+
+.enlace:focus-visible,
+.marca:focus-visible {
+  outline: 2px solid var(--ms-acento);
+  outline-offset: 2px;
+}
+
+.sesion {
+  margin-top: 20px;
+  padding: 14px 10px 4px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 
 .modo {
-  background: #14b8a6;
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 2px 12px;
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(45 212 191 / 0.16);
+  color: var(--ms-acento);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.modo mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.sesion-nota {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ms-tinta-suave);
 }
 
 .usuario {
-  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* RNF-03 (CP-30): en pantallas angostas los enlaces se ocultan y se usa el boton de menu */
-.boton-menu {
-  display: none;
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  font-weight: 600;
 }
 
-@media (max-width: 1279px) {
-  .enlaces {
-    display: none;
-  }
+.usuario-datos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+  font-size: 0.85rem;
+}
 
-  .boton-menu {
-    display: inline-flex;
-  }
+.usuario-datos span {
+  font-size: 0.72rem;
+  color: var(--ms-tinta-suave);
+}
+
+.usuario mat-icon {
+  color: var(--ms-tinta-texto);
 }

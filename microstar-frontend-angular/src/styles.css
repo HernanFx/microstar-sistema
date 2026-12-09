@@ -1,50 +1,181 @@
-/* Estilos comunes de todas las pantallas */
+/* ===== Tokens de MicroStar ===== */
+:root {
+  --ms-tinta: #1e1b4b;
+  --ms-tinta-texto: #eef0ff;
+  --ms-tinta-suave: #a5a8d6;
+  --ms-acento: #2dd4bf;
+  --ms-primario: var(--mat-sys-primary, #005cbb);
+  --ms-fondo: #f5f6fa;
+  --ms-superficie: #ffffff;
+  --ms-superficie-2: #f8f9fc;
+  --ms-borde: #e3e5ee;
+  --ms-texto: #1c1f2e;
+  --ms-texto-2: #565b70;
+  --ms-exito: #0f766e;
+  --ms-exito-fondo: #e6f6f3;
+  --ms-alerta: #a14b05;
+  --ms-alerta-fondo: #fdf1e4;
+  --ms-error: #b42318;
+  --ms-error-fondo: #fdecea;
+  --ms-radio: 12px;
+  --ms-sombra: 0 1px 2px rgb(28 31 46 / 0.05), 0 4px 12px rgb(28 31 46 / 0.04);
+}
+
+html,
+body {
+  background: var(--ms-fondo);
+  color: var(--ms-texto);
+}
+
+body {
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(0 92 187 / 0.18);
+}
+
+:focus-visible {
+  outline-color: var(--ms-primario);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c6c9d8 transparent;
+}
+
+/* ===== Pagina ===== */
 .pagina {
-  max-width: 1100px;
-  margin: 24px auto;
-  padding: 0 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+  box-sizing: border-box;
+}
+
+.pagina > a[mat-button]:first-child {
+  margin: -6px 0 6px -12px;
 }
 
 .titulo {
-  color: #312e81;
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ms-texto);
+  text-wrap: balance;
 }
 
+.pagina h2 {
+  margin: 32px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ms-texto);
+}
+
+.descripcion {
+  margin: 0 0 24px;
+  max-width: 70ch;
+  color: var(--ms-texto-2);
+}
+
+/* ===== Tablas ===== */
 .tabla {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 16px;
+  border: 1px solid var(--ms-borde);
+  border-radius: var(--ms-radio);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--ms-superficie);
+  box-shadow: var(--ms-sombra);
+  font-variant-numeric: tabular-nums;
 }
 
-.error {
-  color: #b91c1c;
+.tabla.mat-mdc-table,
+.tabla .mat-mdc-row,
+.tabla .mat-mdc-header-row {
+  background: var(--ms-superficie);
 }
 
-.exito {
-  color: #0f766e;
+.tabla th,
+.tabla .mat-mdc-header-cell {
+  background: var(--ms-superficie-2);
+  color: var(--ms-texto-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
-.formulario {
-  display: flex;
-  flex-direction: column;
-  max-width: 520px;
-  gap: 4px;
-}
-
-.botones {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-
-.tabla-simple {
-  border-collapse: collapse;
+.tabla .mat-mdc-cell,
+.tabla .mat-mdc-header-cell {
+  border-bottom-color: var(--ms-borde);
 }
 
 .tabla-simple th,
 .tabla-simple td {
   text-align: left;
-  padding: 8px;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ms-borde);
+}
+
+.tabla-simple tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla tbody tr {
+  transition: background-color 120ms ease-out;
+}
+
+.tabla tbody tr:hover {
+  background: #fafbff;
+}
+
+.tabla a {
+  color: var(--ms-primario);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tabla a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sin-datos td {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--ms-texto-2);
+}
+
+.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Formularios ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 24px 24px 16px;
+  background: var(--ms-superficie);
+  border: 1px solid var(--ms-borde);
+  border-radius: var(--ms-radio);
+  box-shadow: var(--ms-sombra);
+}
+
+.botones,
+.busqueda {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
 }
 
 .cantidad {
@@ -55,14 +186,82 @@
   min-width: 380px;
 }
 
+/* ===== Mensajes ===== */
+.error,
+.exito,
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.error {
+  background: var(--ms-error-fondo);
+  color: var(--ms-error);
+}
+
+.exito {
+  background: var(--ms-exito-fondo);
+  color: var(--ms-exito);
+}
+
+.aviso {
+  background: var(--ms-alerta-fondo);
+  color: var(--ms-alerta);
+}
+
+/* ===== Etiquetas de estado ===== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: #eef0f6;
+  color: var(--ms-texto-2);
+}
+
+.chip-ok {
+  background: var(--ms-exito-fondo);
+  color: var(--ms-exito);
+}
+
+.chip-alerta {
+  background: var(--ms-alerta-fondo);
+  color: var(--ms-alerta);
+}
+
+.chip-error {
+  background: var(--ms-error-fondo);
+  color: var(--ms-error);
+}
+
 /* RNF-03: la interfaz se adapta a pantallas de 768 y 1366 pixeles */
 @media (max-width: 900px) {
+  .pagina {
+    padding: 20px 16px 40px;
+  }
+
   .campo-ancho {
     min-width: 100%;
   }
 
-  .tabla-simple {
+  .tabla {
     display: block;
     overflow-x: auto;
+  }
+
+  .tabla th,
+  .tabla td {
+    white-space: nowrap;
   }
 }

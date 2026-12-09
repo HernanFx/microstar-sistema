@@ -1,5 +1,120 @@
-<section class="inicio">
-  <h1>Sistema de Gestión de Ventas e Inventario</h1>
-  <p>Bienvenido, {{ auth.usuario() }}. Elija una opción del menú para comenzar.</p>
-  <a mat-flat-button routerLink="/productos">Ver productos</a>
-</section>
+<div class="pagina">
+  <header class="cabecera">
+    <div>
+      <h1 class="titulo">Hola, {{ auth.usuario() }}</h1>
+      <p class="descripcion">{{ hoy | date: "EEEE d 'de' MMMM" : '' : 'es' }} · Resumen de la tienda</p>
+    </div>
+    @if (verVentas) {
+      <a mat-flat-button routerLink="/ventas/nueva">
+        <mat-icon>add</mat-icon>
+        Nueva venta
+      </a>
+    }
+  </header>
+
+  @if (verVentas) {
+    <section class="resumen" aria-label="Ventas de hoy">
+      <div class="dato">
+        <span class="dato-etiqueta">Ventas de hoy</span>
+        <span class="dato-valor">{{ ventasHoy() === null ? '—' : registradas().length }}</span>
+      </div>
+      <div class="dato">
+        <span class="dato-etiqueta">Monto vendido hoy</span>
+        <span class="dato-valor">{{ ventasHoy() === null ? '—' : (montoHoy() | currency: 'PEN' : 'S/ ') }}</span>
+      </div>
+      @if (verStock) {
+        <div class="dato">
+          <span class="dato-etiqueta">Productos por reponer</span>
+          <span class="dato-valor" [class.dato-alerta]="(stockBajo()?.length ?? 0) > 0">
+            {{ stockBajo() === null ? '—' : stockBajo()!.length }}
+          </span>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="columnas">
+    @if (verVentas) {
+      <section class="bloque">
+        <div class="bloque-cabecera">
+          <h2>Últimas ventas de hoy</h2>
+          <a mat-button routerLink="/ventas">Ver historial</a>
+        </div>
+        @if (errorVentas()) {
+          <p class="error">No se pudieron cargar las ventas de hoy.</p>
+        } @else {
+          <table class="tabla tabla-simple">
+            <thead>
+              <tr><th>Número</th><th>Hora</th><th>Vendedor</th><th class="numero">Total</th></tr>
+            </thead>
+            <tbody>
+              @for (v of (ventasHoy() ?? []).slice(0, 6); track v.idVenta) {
+                <tr>
+                  <td>
+                    <a [routerLink]="['/ventas', v.idVenta]">{{ v.numeroVenta }}</a>
+                    @if (v.estado === 'ANULADA') {
+                      <span class="chip chip-error">Anulada</span>
+                    }
+                  </td>
+                  <td>{{ v.fecha | date: 'HH:mm' }}</td>
+                  <td>{{ v.vendedor }}</td>
+                  <td class="numero">{{ v.total | currency: 'PEN' : 'S/ ' }}</td>
+                </tr>
+              } @empty {
+                <tr class="sin-datos"><td colspan="4">{{ ventasHoy() === null ? 'Cargando…' : 'Todavía no hay ventas hoy.' }}</td></tr>
+              }
+            </tbody>
+          </table>
+        }
+      </section>
+    }
+
+    @if (verStock) {
+      <section class="bloque">
+        <div class="bloque-cabecera">
+          <h2>Productos por reponer</h2>
+          <a mat-button routerLink="/reportes">Ver reporte</a>
+        </div>
+        @if (errorStock()) {
+          <p class="error">No se pudo cargar el stock bajo.</p>
+        } @else {
+          <table class="tabla tabla-simple">
+            <thead>
+              <tr><th>Producto</th><th class="numero">Stock</th><th class="numero">Mínimo</th></tr>
+            </thead>
+            <tbody>
+              @for (p of (stockBajo() ?? []).slice(0, 6); track p.idProducto) {
+                <tr>
+                  <td>
+                    <a [routerLink]="['/productos', p.idProducto]">{{ p.codigo }}</a>
+                    <span class="nombre">{{ p.nombre }}</span>
+                  </td>
+                  <td class="numero"><span class="chip" [class.chip-error]="p.stock === 0" [class.chip-alerta]="p.stock > 0">{{ p.stock }}</span></td>
+                  <td class="numero">{{ p.stockMinimo }}</td>
+                </tr>
+              } @empty {
+                <tr class="sin-datos"><td colspan="3">{{ stockBajo() === null ? 'Cargando…' : 'Todo el stock está sobre su mínimo.' }}</td></tr>
+              }
+            </tbody>
+          </table>
+        }
+      </section>
+    }
+  </div>
+
+  <section class="accesos" aria-label="Accesos directos">
+    <h2>Accesos directos</h2>
+    <div class="accesos-lista">
+      @for (a of accesosVisibles; track a.ruta) {
+        <a class="acceso" [routerLink]="a.ruta">
+          <mat-icon aria-hidden="true">{{ a.icono }}</mat-icon>
+          <span class="acceso-texto">
+            <strong>{{ a.texto }}</strong>
+            <span>{{ a.detalle }}</span>
+          </span>
+          <mat-icon class="acceso-flecha" aria-hidden="true">chevron_right</mat-icon>
+        </a>
+      }
+    </div>
+  </section>
+</div>

@@ -3,7 +3,7 @@
   @if (venta(); as v) {
     <h1 class="titulo">Venta {{ v.numeroVenta }}</h1>
     <p>
-      Fecha: {{ v.fecha | date: 'dd/MM/yyyy HH:mm' }} · Vendedor: {{ v.vendedor }} · Estado: <strong>{{ v.estado }}</strong>
+      Fecha: {{ v.fecha | date: 'dd/MM/yyyy HH:mm' }} · Vendedor: {{ v.vendedor }} · Estado: <span class="chip" [class.chip-ok]="v.estado === 'REGISTRADA'" [class.chip-error]="v.estado === 'ANULADA'">{{ v.estado === 'ANULADA' ? 'Anulada' : 'Registrada' }}</span>
     </p>
     <table class="tabla tabla-simple">
       <thead>
