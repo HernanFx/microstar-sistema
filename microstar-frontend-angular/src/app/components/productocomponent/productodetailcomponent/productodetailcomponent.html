@@ -15,7 +15,7 @@
       <form class="botones" (ngSubmit)="guardarPrecio()">
         <mat-form-field appearance="outline">
           <mat-label>Nuevo precio (S/)</mat-label>
-          <input matInput type="number" min="0" step="0.01" [(ngModel)]="nuevoPrecio" name="nuevoPrecio" />
+          <input matInput type="number" min="0" step="0.01" [(ngModel)]="nuevoPrecio" name="nuevoPrecio" required />
         </mat-form-field>
         <button mat-flat-button type="submit">Modificar precio</button>
       </form>

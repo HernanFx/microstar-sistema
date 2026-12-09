@@ -32,3 +32,18 @@
 .usuario {
   font-size: 0.9rem;
 }
+
+/* RNF-03 (CP-30): en pantallas angostas los enlaces se ocultan y se usa el boton de menu */
+.boton-menu {
+  display: none;
+}
+
+@media (max-width: 1279px) {
+  .enlaces {
+    display: none;
+  }
+
+  .boton-menu {
+    display: inline-flex;
+  }
+}

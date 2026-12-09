@@ -11,7 +11,7 @@
     <div class="botones">
       <mat-form-field appearance="outline" class="campo-ancho">
         <mat-label>Producto</mat-label>
-        <mat-select [(ngModel)]="seleccion" name="seleccion">
+        <mat-select [(ngModel)]="seleccion" name="seleccion" required>
           @for (p of productos(); track p.idProducto) {
             <mat-option [value]="p">{{ p.codigo }} · {{ p.nombre }} ({{ p.stock }} en stock)</mat-option>
           }
@@ -19,7 +19,7 @@
       </mat-form-field>
       <mat-form-field appearance="outline">
         <mat-label>Cantidad</mat-label>
-        <input matInput type="number" min="1" step="1" [(ngModel)]="cantidad" name="cantidad" />
+        <input matInput type="number" min="1" step="1" [(ngModel)]="cantidad" name="cantidad" required />
       </mat-form-field>
       <button mat-stroked-button type="button" (click)="agregar()">Agregar</button>
     </div>
