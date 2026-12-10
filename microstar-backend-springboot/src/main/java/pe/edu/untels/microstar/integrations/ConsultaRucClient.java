@@ -36,7 +36,7 @@ public class ConsultaRucClient {
         }
         try {
             Map<?, ?> r = restClient.get()
-                    .uri(url.endsWith("/") ? url + ruc : url + "/" + ruc)
+                    .uri(armarUrl(ruc))
                     .header("Authorization", "Bearer " + token)
                     .retrieve()
                     .body(Map.class);
@@ -50,6 +50,14 @@ public class ConsultaRucClient {
         } catch (RuntimeException e) {
             return new ConsultaRucDTO(false, ruc, null, "La API de consulta de RUC no respondió." + manual);
         }
+    }
+
+    // La URL puede traer {ruc} donde va el numero (por ejemplo ...?numero={ruc}); si no, se agrega al final
+    private String armarUrl(String ruc) {
+        if (url.contains("{ruc}")) {
+            return url.replace("{ruc}", ruc);
+        }
+        return url.endsWith("/") ? url + ruc : url + "/" + ruc;
     }
 
     private Object primero(Map<?, ?> m, String... claves) {

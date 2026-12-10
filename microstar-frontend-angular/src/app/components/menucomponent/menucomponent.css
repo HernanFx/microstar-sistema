@@ -98,39 +98,48 @@ nav {
 
 .sesion {
   margin-top: 20px;
-  padding: 14px 10px 4px;
+  padding: 12px 0 0;
   border-top: 1px solid rgb(255 255 255 / 0.1);
-}
-
-.modo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(45 212 191 / 0.16);
-  color: var(--ms-acento);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.modo mat-icon {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-}
-
-.sesion-nota {
-  margin: 8px 0 0;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--ms-tinta-suave);
 }
 
 .usuario {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ms-tinta-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.usuario:hover {
+  background: rgb(255 255 255 / 0.07);
+}
+
+.usuario:focus-visible {
+  outline: 2px solid var(--ms-acento);
+  outline-offset: 2px;
+}
+
+.usuario-flecha {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.menu-titulo {
+  margin: 4px 16px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ms-texto-2);
 }
 
 .avatar {

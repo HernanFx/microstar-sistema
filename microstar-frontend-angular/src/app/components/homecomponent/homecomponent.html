@@ -1,7 +1,7 @@
 <div class="pagina">
   <header class="cabecera">
     <div>
-      <h1 class="titulo">Hola, {{ auth.usuario() }}</h1>
+      <h1 class="titulo">Hola, {{ auth.nombreRol() }}</h1>
       <p class="descripcion">{{ hoy | date: "EEEE d 'de' MMMM" : '' : 'es' }} · Resumen de la tienda</p>
     </div>
     @if (verVentas) {

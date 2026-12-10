@@ -6,7 +6,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../../services/auth.service';
-import { SEGURIDAD_ACTIVA } from '../../config';
 
 @Component({
   selector: 'app-logincomponent',
@@ -21,7 +20,6 @@ export class Logincomponent {
   nombreUsuario = '';
   contrasena = '';
   error = signal('');
-  modoPruebas = !SEGURIDAD_ACTIVA;
 
   ingresar(): void {
     this.error.set('');

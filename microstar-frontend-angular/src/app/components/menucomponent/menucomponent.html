@@ -28,23 +28,30 @@
   </nav>
 
   <div class="sesion">
-    @if (modoPruebas) {
-      <span class="modo">
-        <mat-icon aria-hidden="true">science</mat-icon>
-        Modo pruebas
+    <button class="usuario" type="button" [matMenuTriggerFor]="menuPerfil" aria-label="Cambiar de perfil">
+      <span class="avatar" aria-hidden="true">{{ auth.nombreRol().charAt(0) }}</span>
+      <span class="usuario-datos">
+        <strong>{{ auth.usuario() }}</strong>
+        <span>{{ auth.nombreRol() }}</span>
       </span>
-      <p class="sesion-nota">Sin inicio de sesión: todas las opciones visibles.</p>
-    } @else {
-      <div class="usuario">
-        <span class="avatar" aria-hidden="true">{{ auth.usuario().charAt(0).toUpperCase() }}</span>
-        <span class="usuario-datos">
-          <strong>{{ auth.usuario() }}</strong>
-          <span>{{ auth.rol() }}</span>
-        </span>
-        <button mat-icon-button type="button" (click)="auth.logout()" aria-label="Cerrar sesión">
+      <mat-icon class="usuario-flecha" aria-hidden="true">unfold_more</mat-icon>
+    </button>
+
+    <mat-menu #menuPerfil="matMenu" yPosition="above" xPosition="after">
+      @if (modoPerfiles) {
+        <p class="menu-titulo">Cambiar de perfil</p>
+        @for (p of auth.perfiles; track p.rol) {
+          <button mat-menu-item type="button" (click)="auth.cambiarPerfil(p.rol)">
+            <mat-icon>{{ auth.rol() === p.rol ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+            <span>{{ p.nombre }}</span>
+          </button>
+        }
+      } @else {
+        <button mat-menu-item type="button" (click)="auth.logout()">
           <mat-icon>logout</mat-icon>
+          <span>Cerrar sesión</span>
         </button>
-      </div>
-    }
+      }
+    </mat-menu>
   </div>
 </div>

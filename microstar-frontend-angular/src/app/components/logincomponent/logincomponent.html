@@ -6,10 +6,6 @@
     </div>
     <p class="subtitulo">Sistema de Gestión de Ventas e Inventario. Ingrese con su usuario asignado.</p>
 
-    @if (modoPruebas) {
-      <p class="aviso">Modo pruebas: el sistema no exige iniciar sesión.</p>
-    }
-
     <mat-form-field appearance="outline">
       <mat-label>Usuario</mat-label>
       <input matInput [(ngModel)]="nombreUsuario" name="nombreUsuario" required />

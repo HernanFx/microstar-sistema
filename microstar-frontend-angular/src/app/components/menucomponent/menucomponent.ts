@@ -1,6 +1,7 @@
 import { Component, inject, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { SEGURIDAD_ACTIVA } from '../../config';
@@ -24,13 +25,14 @@ const ALMACEN = ['ADMINISTRADOR', 'ALMACENERO'];
 
 @Component({
   selector: 'app-menucomponent',
-  imports: [MatIconModule, MatButtonModule, RouterLink, RouterLinkActive],
+  imports: [MatIconModule, MatButtonModule, MatMenuModule, RouterLink, RouterLinkActive],
   templateUrl: './menucomponent.html',
   styleUrl: './menucomponent.css',
 })
 export class Menucomponent {
   auth = inject(AuthService);
-  modoPruebas = !SEGURIDAD_ACTIVA;
+  // Sin inicio de sesion se puede cambiar de perfil; con sesion, se cierra la sesion
+  modoPerfiles = !SEGURIDAD_ACTIVA;
 
   // Avisa al contenedor para cerrar el menu en pantallas angostas
   navegar = output<void>();

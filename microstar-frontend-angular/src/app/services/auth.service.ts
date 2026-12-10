@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
@@ -34,12 +34,33 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
+  // Perfiles disponibles sin inicio de sesion: permiten revisar la vista de cada rol
+  readonly perfiles = [
+    { rol: 'ADMINISTRADOR', nombre: 'Administrador', usuario: 'admin' },
+    { rol: 'VENDEDOR', nombre: 'Vendedor', usuario: 'vendedor' },
+    { rol: 'ALMACENERO', nombre: 'Almacenero', usuario: 'almacenero' },
+  ];
+  private perfil = signal(localStorage.getItem('perfil') ?? 'ADMINISTRADOR');
+
   usuario(): string {
-    return localStorage.getItem('usuario') ?? (SEGURIDAD_ACTIVA ? '' : 'modo pruebas');
+    if (SEGURIDAD_ACTIVA) return localStorage.getItem('usuario') ?? '';
+    return this.perfiles.find((p) => p.rol === this.perfil())?.usuario ?? 'admin';
   }
 
   rol(): string {
-    return localStorage.getItem('rol') ?? '';
+    return SEGURIDAD_ACTIVA ? (localStorage.getItem('rol') ?? '') : this.perfil();
+  }
+
+  // Nombre del rol para mostrar (Administrador, Vendedor o Almacenero)
+  nombreRol(): string {
+    return this.perfiles.find((p) => p.rol === this.rol())?.nombre ?? this.rol();
+  }
+
+  // Cambia la vista al rol elegido y vuelve al inicio para recalcular el menu y los permisos
+  cambiarPerfil(rol: string): void {
+    localStorage.setItem('perfil', rol);
+    this.perfil.set(rol);
+    window.location.assign('/');
   }
 
   // HU-02 y HU-03: la sesion es valida solo si existe y no ha vencido
@@ -48,8 +69,8 @@ export class AuthService {
     return !!this.token() && !!vence && new Date(vence).getTime() > Date.now();
   }
 
-  // HU-04: en modo pruebas se muestran todas las opciones
+  // HU-04: cada opcion se muestra solo a los roles indicados
   tieneRol(...roles: string[]): boolean {
-    return !SEGURIDAD_ACTIVA || roles.includes(this.rol());
+    return roles.includes(this.rol());
   }
 }
