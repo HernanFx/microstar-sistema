@@ -2,6 +2,7 @@ import { Component, inject, output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { SEGURIDAD_ACTIVA } from '../../config';
@@ -25,7 +26,7 @@ const ALMACEN = ['ADMINISTRADOR', 'ALMACENERO'];
 
 @Component({
   selector: 'app-menucomponent',
-  imports: [MatIconModule, MatButtonModule, MatMenuModule, RouterLink, RouterLinkActive],
+  imports: [MatIconModule, MatButtonModule, MatMenuModule, MatDividerModule, RouterLink, RouterLinkActive],
   templateUrl: './menucomponent.html',
   styleUrl: './menucomponent.css',
 })

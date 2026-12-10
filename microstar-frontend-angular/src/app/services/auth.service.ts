@@ -25,8 +25,12 @@ export class AuthService {
     );
   }
 
+  irAlLogin(): void {
+    this.router.navigate(['/login']);
+  }
+
   logout(): void {
-    localStorage.clear();
+    ['token', 'usuario', 'rol', 'vence'].forEach((k) => localStorage.removeItem(k));
     this.router.navigate(['/login']);
   }
 
@@ -42,13 +46,15 @@ export class AuthService {
   ];
   private perfil = signal(localStorage.getItem('perfil') ?? 'ADMINISTRADOR');
 
+  // Con una sesion iniciada se usa el usuario y el rol del token; sin sesion, el perfil elegido
   usuario(): string {
-    if (SEGURIDAD_ACTIVA) return localStorage.getItem('usuario') ?? '';
+    if (SEGURIDAD_ACTIVA || this.sesionValida()) return localStorage.getItem('usuario') ?? '';
     return this.perfiles.find((p) => p.rol === this.perfil())?.usuario ?? 'admin';
   }
 
   rol(): string {
-    return SEGURIDAD_ACTIVA ? (localStorage.getItem('rol') ?? '') : this.perfil();
+    if (SEGURIDAD_ACTIVA || this.sesionValida()) return localStorage.getItem('rol') ?? '';
+    return this.perfil();
   }
 
   // Nombre del rol para mostrar (Administrador, Vendedor o Almacenero)

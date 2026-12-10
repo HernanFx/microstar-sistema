@@ -38,7 +38,7 @@
     </button>
 
     <mat-menu #menuPerfil="matMenu" yPosition="above" xPosition="after">
-      @if (modoPerfiles) {
+      @if (modoPerfiles && !auth.sesionValida()) {
         <p class="menu-titulo">Cambiar de perfil</p>
         @for (p of auth.perfiles; track p.rol) {
           <button mat-menu-item type="button" (click)="auth.cambiarPerfil(p.rol)">
@@ -46,6 +46,11 @@
             <span>{{ p.nombre }}</span>
           </button>
         }
+        <mat-divider></mat-divider>
+        <button mat-menu-item type="button" (click)="auth.irAlLogin()">
+          <mat-icon>login</mat-icon>
+          <span>Iniciar sesión</span>
+        </button>
       } @else {
         <button mat-menu-item type="button" (click)="auth.logout()">
           <mat-icon>logout</mat-icon>
