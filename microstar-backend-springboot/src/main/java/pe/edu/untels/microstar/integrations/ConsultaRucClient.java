@@ -1,5 +1,7 @@
 package pe.edu.untels.microstar.integrations;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -17,6 +19,8 @@ import java.util.Map;
 @Component
 public class ConsultaRucClient {
 
+    private static final Logger LOG = LoggerFactory.getLogger(ConsultaRucClient.class);
+
     private final String url;
     private final String token;
     private final RestClient restClient;
@@ -31,6 +35,10 @@ public class ConsultaRucClient {
     }
 
     public ConsultaRucDTO consultar(String ruc) {
+        return consultar(ruc, 1);
+    }
+
+    private ConsultaRucDTO consultar(String ruc, int intento) {
         String manual = " Ingrese la razón social manualmente.";
         if (url.isBlank() || token.isBlank()) {
             return new ConsultaRucDTO(false, ruc, null, "La consulta de RUC no está configurada." + manual);
@@ -59,6 +67,11 @@ public class ConsultaRucClient {
         } catch (HttpClientErrorException.TooManyRequests e) {
             return new ConsultaRucDTO(false, ruc, null, "Se alcanzó el límite de 100 consultas por mes." + manual);
         } catch (RuntimeException e) {
+            // Un reintento: la primera conexion de una instancia nueva puede superar los 3 segundos
+            if (intento < 2) {
+                return consultar(ruc, intento + 1);
+            }
+            LOG.warn("Consulta de RUC {} fallida: {}", ruc, e.toString());
             return new ConsultaRucDTO(false, ruc, null, "La API de consulta de RUC no respondió." + manual);
         }
     }
