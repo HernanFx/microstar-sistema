@@ -1,6 +1,7 @@
 package pe.edu.untels.microstar.integrations;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -35,29 +36,31 @@ public class ConsultaRucClient {
             return new ConsultaRucDTO(false, ruc, null, "La consulta de RUC no está configurada." + manual);
         }
         try {
-            Map<?, ?> r = restClient.get()
-                    .uri(armarUrl(ruc))
-                    .header("Authorization", "Bearer " + token)
-                    .retrieve()
-                    .body(Map.class);
-            Object razon = r == null ? null : primero(r, "razonSocial", "razon_social", "nombre", "nombre_o_razon_social");
+            // Con {ruc} en la URL se consulta por GET (Decolecta); si no, por POST con {"ruc": ...} (apiperu.dev)
+            Map<?, ?> r = url.contains("{ruc}")
+                    ? restClient.get().uri(url.replace("{ruc}", ruc))
+                        .header("Authorization", "Bearer " + token)
+                        .retrieve().body(Map.class)
+                    : restClient.post().uri(url)
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .accept(MediaType.APPLICATION_JSON)
+                        .body(Map.of("ruc", ruc))
+                        .retrieve().body(Map.class);
+            // Algunas APIs devuelven los datos dentro de "data"
+            Map<?, ?> datos = r != null && r.get("data") instanceof Map<?, ?> d ? d : r;
+            Object razon = datos == null ? null : primero(datos, "razonSocial", "razon_social", "nombre_o_razon_social", "nombre");
             if (razon == null) {
                 return new ConsultaRucDTO(false, ruc, null, "No se encontraron datos para el RUC." + manual);
             }
             return new ConsultaRucDTO(true, ruc, razon.toString(), "Datos obtenidos de la API externa.");
+        } catch (HttpClientErrorException.NotFound e) {
+            return new ConsultaRucDTO(false, ruc, null, "El RUC no existe en SUNAT." + manual);
         } catch (HttpClientErrorException.TooManyRequests e) {
             return new ConsultaRucDTO(false, ruc, null, "Se alcanzó el límite de 100 consultas por mes." + manual);
         } catch (RuntimeException e) {
             return new ConsultaRucDTO(false, ruc, null, "La API de consulta de RUC no respondió." + manual);
         }
-    }
-
-    // La URL puede traer {ruc} donde va el numero (por ejemplo ...?numero={ruc}); si no, se agrega al final
-    private String armarUrl(String ruc) {
-        if (url.contains("{ruc}")) {
-            return url.replace("{ruc}", ruc);
-        }
-        return url.endsWith("/") ? url + ruc : url + "/" + ruc;
     }
 
     private Object primero(Map<?, ?> m, String... claves) {
